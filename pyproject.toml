@@ -102,6 +102,7 @@ lint.per-file-ignores."tests/**/*" = [
 lint.isort.known-first-party = [ "django_remake_migrations", "tests" ]
 
 [tool.pyproject-fmt]
+keep_full_version = true
 max_supported_python = "3.15"
 
 [tool.mypy]
