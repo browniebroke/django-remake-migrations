@@ -179,7 +179,7 @@ class Command(BaseCommand):
             migration_module = import_module(
                 f"{app_migrations_module_name}.{migration_name}"
             )
-            migration_file = Path(migration_module.__file__)  # type: ignore[arg-type]
+            migration_file = Path(migration_module.__file__)  # ty: ignore[invalid-argument-type]
             remaked_migrations[app_label_iter].append(
                 (app_label_iter, migration_name, migration_file, migration_module)
             )
@@ -214,7 +214,7 @@ class Command(BaseCommand):
 
         replaces = list(migration.replaces)
 
-        migration.replaces = []  # type: ignore[misc]
+        migration.replaces = []
 
         writer = CustomMigrationWriter(migration)
         with file_path.open("w", encoding="utf-8") as fh:
@@ -233,7 +233,7 @@ class Command(BaseCommand):
                     )
                 except ModuleNotFoundError:  # already is deleted
                     continue
-                migration_file = Path(migration_module.__file__)  # type: ignore[arg-type]
+                migration_file = Path(migration_module.__file__)  # ty: ignore[invalid-argument-type]
                 if migration_file.exists():
                     migration_file.unlink()
                     removed.append((app_label, migration_name))

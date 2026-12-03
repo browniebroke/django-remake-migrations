@@ -52,9 +52,9 @@ repos:
       - id: codespell
   - repo: local
     hooks:
-      - id: local-mypy
-        name: mypy check
-        entry: uv run mypy src
+      - id: local-ty
+        name: ty check
+        entry: uv run ty check
         require_serial: true
         language: system
         pass_filenames: false
