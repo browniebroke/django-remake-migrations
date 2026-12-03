@@ -214,7 +214,7 @@ class Command(BaseCommand):
 
         replaces = list(migration.replaces)
 
-        migration.replaces = []  # ty: ignore[invalid-attribute-access]
+        migration.replaces = []
 
         writer = CustomMigrationWriter(migration)
         with file_path.open("w", encoding="utf-8") as fh:

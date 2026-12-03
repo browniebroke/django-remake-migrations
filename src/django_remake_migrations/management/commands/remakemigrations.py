@@ -168,12 +168,13 @@ class Command(BaseCommand):
         loader = MigrationLoader(None, ignore_no_migrations=True, load=False)
         # Load migrations from the disk
         loader.load_disk()
+        disk_migrations = loader.disk_migrations or {}
         # Build a map of new migrations key per app
         new_migrations = defaultdict(list)
         for (
             app_label,
             migration_name,
-        ), _migration_obj in loader.disk_migrations.items():
+        ), _migration_obj in disk_migrations.items():
             if app_label in sorted_old_migrations:
                 new_migrations[app_label].append((app_label, migration_name))
 
@@ -199,7 +200,7 @@ class Command(BaseCommand):
             first_replaces_count = old_migrations_count - new_migrations_count + 1
             # Rewrite migrations with: new name, updated dependencies & replaces
             for index, migration_key in enumerate(new_migrations_list):
-                migration_obj = loader.disk_migrations[migration_key]
+                migration_obj = disk_migrations[migration_key]
 
                 if app_settings.REMAKE_MIGRATIONS_REPLACES_ALL:
                     replaces_list = set(old_migrations_list)
@@ -209,13 +210,13 @@ class Command(BaseCommand):
                         app_label, []
                     ):
                         replaces_list.update(sorted_old_migrations[other_app])
-                    migration_obj.replaces = sorted(replaces_list)  # ty: ignore[invalid-attribute-access]
+                    migration_obj.replaces = sorted(replaces_list)
                     if index == 0:
                         self.add_needed_database_extensions(migration_obj)
                 else:
                     if index == 0:
                         # The first migration will replace the N first ones
-                        migration_obj.replaces = old_migrations_list[  # ty: ignore[invalid-attribute-access]
+                        migration_obj.replaces = old_migrations_list[
                             :first_replaces_count
                         ]
                         self.add_needed_database_extensions(migration_obj)
@@ -224,18 +225,18 @@ class Command(BaseCommand):
                         replaced_migration = old_migrations_list[
                             first_replaces_count + index - 1
                         ]
-                        migration_obj.replaces = [replaced_migration]  # ty: ignore[invalid-attribute-access]
+                        migration_obj.replaces = [replaced_migration]
 
                 if (
                     app_settings.REMAKE_MIGRATIONS_RUN_BEFORE
                     and index == 0
                     and app_label in app_settings.REMAKE_MIGRATIONS_RUN_BEFORE
                 ):
-                    migration_obj.run_before = (  # ty: ignore[invalid-attribute-access]
+                    migration_obj.run_before = (
                         app_settings.REMAKE_MIGRATIONS_RUN_BEFORE[app_label]
                     )
 
-                migration_obj.initial = True  # ty: ignore[invalid-attribute-access]
+                migration_obj.initial = True
                 # Rewrite back to the disk
                 self.write_to_disk(migration_obj)
 
@@ -263,7 +264,7 @@ class Command(BaseCommand):
             )
 
         extension_objects = [import_string(ext)() for ext in extensions]
-        migration_obj.operations = [*extension_objects, *migration_obj.operations]  # ty: ignore[invalid-attribute-access]
+        migration_obj.operations = [*extension_objects, *migration_obj.operations]
 
     @staticmethod
     def write_to_disk(migration_obj: Migration) -> None:
