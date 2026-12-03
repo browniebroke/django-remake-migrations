@@ -40,11 +40,11 @@ urls.repository = "https://github.com/browniebroke/django-remake-migrations"
 [dependency-groups]
 dev = [
   "coverage",
-  "django-stubs>=6.0.9",
-  "mypy>=2.3",
+  "django-types>=0.24.0",
   "psycopg[binary]==3.3.9",
   "pytest>=9,<10",
   "pytest-django>=4.5,<5",
+  "ty==1.1.0",
 ]
 docs = [
   "furo>=2023.5.20; python_version>='3.14'",
@@ -105,25 +105,9 @@ lint.isort.known-first-party = [ "django_remake_migrations", "tests" ]
 keep_full_version = true
 max_supported_python = "3.15"
 
-[tool.mypy]
-mypy_path = "src/"
-exclude = [
-  "docs/.*",
-  "setup.py",
-]
-disallow_any_generics = true
-disallow_untyped_defs = true
-disallow_incomplete_defs = true
-check_untyped_defs = true
-warn_unused_ignores = true
-warn_unreachable = true
-plugins = [ "mypy_django_plugin.main" ]
-overrides = [ { module = "tests.*", allow_untyped_defs = true }, { module = "docs.*", ignore_errors = true } ]
-no_implicit_optional = true
-show_error_codes = true
-
-[tool.django-stubs]
-django_settings_module = "tests.settings"
+[tool.ty]
+src.exclude = [ "docs/" ]
+terminal.error-on-warning = true
 
 [tool.pytest]
 addopts = [ "-v", "-Wonce" ]

@@ -137,7 +137,7 @@ class Command(BaseCommand):
         migration_module = import_module(
             f"{app_migrations_module_name}.{migration_name}"
         )
-        migration_file = Path(migration_module.__file__)  # type: ignore[arg-type]
+        migration_file = Path(migration_module.__file__)  # ty: ignore[invalid-argument-type]
         if keep_old_migrations:
             new_name = migration_file.with_suffix(".py-backup")
             migration_file.rename(new_name)
@@ -209,13 +209,13 @@ class Command(BaseCommand):
                         app_label, []
                     ):
                         replaces_list.update(sorted_old_migrations[other_app])
-                    migration_obj.replaces = sorted(replaces_list)  # type: ignore[misc]
+                    migration_obj.replaces = sorted(replaces_list)  # ty: ignore[invalid-attribute-access]
                     if index == 0:
                         self.add_needed_database_extensions(migration_obj)
                 else:
                     if index == 0:
                         # The first migration will replace the N first ones
-                        migration_obj.replaces = old_migrations_list[  # type: ignore[misc]
+                        migration_obj.replaces = old_migrations_list[  # ty: ignore[invalid-attribute-access]
                             :first_replaces_count
                         ]
                         self.add_needed_database_extensions(migration_obj)
@@ -224,18 +224,18 @@ class Command(BaseCommand):
                         replaced_migration = old_migrations_list[
                             first_replaces_count + index - 1
                         ]
-                        migration_obj.replaces = [replaced_migration]  # type: ignore[misc]
+                        migration_obj.replaces = [replaced_migration]  # ty: ignore[invalid-attribute-access]
 
                 if (
                     app_settings.REMAKE_MIGRATIONS_RUN_BEFORE
                     and index == 0
                     and app_label in app_settings.REMAKE_MIGRATIONS_RUN_BEFORE
                 ):
-                    migration_obj.run_before = (  # type: ignore[misc]
+                    migration_obj.run_before = (  # ty: ignore[invalid-attribute-access]
                         app_settings.REMAKE_MIGRATIONS_RUN_BEFORE[app_label]
                     )
 
-                migration_obj.initial = True  # type: ignore[misc]
+                migration_obj.initial = True  # ty: ignore[invalid-attribute-access]
                 # Rewrite back to the disk
                 self.write_to_disk(migration_obj)
 
@@ -257,13 +257,13 @@ class Command(BaseCommand):
         if not extensions:
             return
 
-        if isinstance(extensions, str):  # type: ignore[unreachable]
+        if isinstance(extensions, str):
             raise ImproperlyConfigured(
                 "REMAKE_MIGRATIONS_EXTENSIONS values should be a list, not a string."
             )
 
         extension_objects = [import_string(ext)() for ext in extensions]
-        migration_obj.operations = [*extension_objects, *migration_obj.operations]  # type: ignore[misc]
+        migration_obj.operations = [*extension_objects, *migration_obj.operations]  # ty: ignore[invalid-attribute-access]
 
     @staticmethod
     def write_to_disk(migration_obj: Migration) -> None:
