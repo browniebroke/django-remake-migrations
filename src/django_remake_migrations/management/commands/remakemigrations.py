@@ -236,7 +236,7 @@ class Command(BaseCommand):
                         app_settings.REMAKE_MIGRATIONS_RUN_BEFORE[app_label]
                     )
 
-                migration_obj.initial = True
+                migration_obj.initial = True  # ty: ignore[invalid-attribute-access]
                 # Rewrite back to the disk
                 self.write_to_disk(migration_obj)
 
