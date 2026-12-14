@@ -3,15 +3,15 @@ revision = 5
 requires-python = ">=3.11"
 resolution-markers = [
     "python_full_version >= '3.14' and extra != 'group-24-django-remake-migrations-django52' and extra != 'group-24-django-remake-migrations-django60' and extra == 'group-24-django-remake-migrations-django61'",
-    "python_full_version >= '3.14' and extra != 'group-24-django-remake-migrations-django52' and extra == 'group-24-django-remake-migrations-django60' and extra != 'group-24-django-remake-migrations-django61'",
-    "python_full_version >= '3.14' and extra == 'group-24-django-remake-migrations-django52' and extra != 'group-24-django-remake-migrations-django60' and extra != 'group-24-django-remake-migrations-django61'",
-    "python_full_version >= '3.14' and extra != 'group-24-django-remake-migrations-django52' and extra != 'group-24-django-remake-migrations-django60' and extra != 'group-24-django-remake-migrations-django61'",
     "python_full_version >= '3.12' and python_full_version < '3.14' and extra != 'group-24-django-remake-migrations-django52' and extra != 'group-24-django-remake-migrations-django60' and extra == 'group-24-django-remake-migrations-django61'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and extra != 'group-24-django-remake-migrations-django52' and extra == 'group-24-django-remake-migrations-django60' and extra != 'group-24-django-remake-migrations-django61'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and extra != 'group-24-django-remake-migrations-django52' and extra != 'group-24-django-remake-migrations-django60' and extra != 'group-24-django-remake-migrations-django61'",
     "python_full_version < '3.12' and extra != 'group-24-django-remake-migrations-django52' and extra != 'group-24-django-remake-migrations-django60' and extra == 'group-24-django-remake-migrations-django61'",
+    "python_full_version >= '3.14' and extra != 'group-24-django-remake-migrations-django52' and extra == 'group-24-django-remake-migrations-django60' and extra != 'group-24-django-remake-migrations-django61'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and extra != 'group-24-django-remake-migrations-django52' and extra == 'group-24-django-remake-migrations-django60' and extra != 'group-24-django-remake-migrations-django61'",
     "python_full_version < '3.12' and extra != 'group-24-django-remake-migrations-django52' and extra == 'group-24-django-remake-migrations-django60' and extra != 'group-24-django-remake-migrations-django61'",
+    "python_full_version >= '3.14' and extra == 'group-24-django-remake-migrations-django52' and extra != 'group-24-django-remake-migrations-django60' and extra != 'group-24-django-remake-migrations-django61'",
     "python_full_version < '3.14' and extra == 'group-24-django-remake-migrations-django52' and extra != 'group-24-django-remake-migrations-django60' and extra != 'group-24-django-remake-migrations-django61'",
+    "python_full_version >= '3.14' and extra != 'group-24-django-remake-migrations-django52' and extra != 'group-24-django-remake-migrations-django60' and extra != 'group-24-django-remake-migrations-django61'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and extra != 'group-24-django-remake-migrations-django52' and extra != 'group-24-django-remake-migrations-django60' and extra != 'group-24-django-remake-migrations-django61'",
     "python_full_version < '3.12' and extra != 'group-24-django-remake-migrations-django52' and extra != 'group-24-django-remake-migrations-django60' and extra != 'group-24-django-remake-migrations-django61'",
 ]
 conflicts = [[
@@ -390,9 +390,9 @@ name = "django"
 version = "5.2.20"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
-    "python_full_version >= '3.14' and extra == 'group-24-django-remake-migrations-django52' and extra != 'group-24-django-remake-migrations-django60' and extra != 'group-24-django-remake-migrations-django61'",
     "python_full_version < '3.12' and extra != 'group-24-django-remake-migrations-django52' and extra != 'group-24-django-remake-migrations-django60' and extra == 'group-24-django-remake-migrations-django61'",
     "python_full_version < '3.12' and extra != 'group-24-django-remake-migrations-django52' and extra == 'group-24-django-remake-migrations-django60' and extra != 'group-24-django-remake-migrations-django61'",
+    "python_full_version >= '3.14' and extra == 'group-24-django-remake-migrations-django52' and extra != 'group-24-django-remake-migrations-django60' and extra != 'group-24-django-remake-migrations-django61'",
     "python_full_version < '3.14' and extra == 'group-24-django-remake-migrations-django52' and extra != 'group-24-django-remake-migrations-django60' and extra != 'group-24-django-remake-migrations-django61'",
     "python_full_version < '3.12' and extra != 'group-24-django-remake-migrations-django52' and extra != 'group-24-django-remake-migrations-django60' and extra != 'group-24-django-remake-migrations-django61'",
 ]
@@ -567,11 +567,11 @@ wheels = [
 
 [[package]]
 name = "idna"
-version = "3.21"
+version = "3.22"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz", hash = "sha256:13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb", size = 225738, upload-time = "2026-12-04T01:41:56.416Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz", hash = "sha256:136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed", size = 227462, upload-time = "2026-12-10T23:00:32.737Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/1a/b2/3b613e8a32f9de30d202ae40031f4946248eb716797a3ecb4fc9d9610ef5/idna-3.21-py3-none-any.whl", hash = "sha256:387ab0bbea1ee7a196ea5b24eb007bad0242cc3127fe96713939942bc9e720d7", size = 69750, upload-time = "2026-12-04T01:41:55.252Z" },
+    { url = "https://files.pythonhosted.org/packages/30/a7/caf58945e4b58d65a2e1600a58874c054186ed409c4ea39de423a0862dcb/idna-3.22-py3-none-any.whl", hash = "sha256:31a31af1332d71003834bba75d6ace36b5c68932a27e803d745d3fb0e78988e4", size = 70668, upload-time = "2026-12-10T23:00:31.536Z" },
 ]
 
 [[package]]
@@ -805,8 +805,8 @@ name = "psycopg"
 version = "3.3.10"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "typing-extensions", marker = "python_full_version < '3.13'" },
-    { name = "tzdata", marker = "sys_platform == 'win32'" },
+    { name = "typing-extensions", marker = "python_full_version < '3.13' or extra == 'group-24-django-remake-migrations-django52' and (extra == 'group-24-django-remake-migrations-django60' or extra == 'group-24-django-remake-migrations-django61') or extra == 'group-24-django-remake-migrations-django60' and extra == 'group-24-django-remake-migrations-django61'" },
+    { name = "tzdata", marker = "sys_platform == 'win32' or extra == 'group-24-django-remake-migrations-django52' and (extra == 'group-24-django-remake-migrations-django60' or extra == 'group-24-django-remake-migrations-django61') or extra == 'group-24-django-remake-migrations-django60' and extra == 'group-24-django-remake-migrations-django61'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/ec/4b/efb6c1e76188dac8eae5cf0f097eac7fc0af28691225bb673e3a19804a30/psycopg-3.3.10.tar.gz", hash = "sha256:29583a16c32c3472839df753e4297ce1b02511b3b0204d7f8e90c53de6a1d972", size = 179912, upload-time = "2026-12-08T10:27:06.183Z" }
 wheels = [
@@ -815,7 +815,7 @@ wheels = [
 
 [package.optional-dependencies]
 binary = [
-    { name = "psycopg-binary", marker = "implementation_name != 'pypy'" },
+    { name = "psycopg-binary", marker = "implementation_name != 'pypy' or extra == 'group-24-django-remake-migrations-django52' and (extra == 'group-24-django-remake-migrations-django60' or extra == 'group-24-django-remake-migrations-django61') or extra == 'group-24-django-remake-migrations-django60' and extra == 'group-24-django-remake-migrations-django61'" },
 ]
 
 [[package]]
@@ -894,7 +894,7 @@ name = "pytest"
 version = "9.2.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "colorama", marker = "sys_platform == 'win32'" },
+    { name = "colorama", marker = "sys_platform == 'win32' or extra == 'group-24-django-remake-migrations-django52' and (extra == 'group-24-django-remake-migrations-django60' or extra == 'group-24-django-remake-migrations-django61') or extra == 'group-24-django-remake-migrations-django60' and extra == 'group-24-django-remake-migrations-django61'" },
     { name = "iniconfig" },
     { name = "packaging" },
     { name = "pluggy" },
@@ -1025,11 +1025,11 @@ wheels = [
 
 [[package]]
 name = "soupsieve"
-version = "4.1.4"
+version = "4.1.5"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/0c/68/ea74670eae744f7da505778c4e555dbd7b59bf4458342f56fded9fac09f0/soupsieve-4.1.4.tar.gz", hash = "sha256:9f12cb9fabef3bbde8eea07539412512960fe2320d67834b3c5be71d9aea522f", size = 189763, upload-time = "2026-12-01T16:02:51.365Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/6a/1a/6be7f2948e3451db491bda7a8aaa4838d93c41953a3bc450ddba343b2038/soupsieve-4.1.5.tar.gz", hash = "sha256:ecf116ecab8a6e45683751760e7b0808a830695ee0323ccb297bb25cb2f40646", size = 193121, upload-time = "2026-12-12T18:35:43.733Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/e6/50/3ff53ec2d16bac3a7b21def7c2773a32a5aebe45d01c6adf96b685cb6504/soupsieve-4.1.4-py3-none-any.whl", hash = "sha256:03bbb16915c1e13a4746fdc84a97e5999888aae3208516604d7bfc786aba0aef", size = 62119, upload-time = "2026-12-01T16:02:49.801Z" },
+    { url = "https://files.pythonhosted.org/packages/c5/3b/91a60d8304276888a5f4cbf0430de9d8fe68e5ac15e0721f858d368c4011/soupsieve-4.1.5-py3-none-any.whl", hash = "sha256:dc826c879da19a5f4bac5bc326dbf02972eaae9fb63da33737ffa176112e073e", size = 62697, upload-time = "2026-12-12T18:35:42.488Z" },
 ]
 
 [[package]]
@@ -1227,15 +1227,15 @@ wheels = [
 
 [[package]]
 name = "uvicorn"
-version = "0.55.0"
+version = "0.56.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "click" },
     { name = "h11" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/60/32/ed1b49f4eca183639f1048bc48494c8e24386c865dce1357cd108d5871ea/uvicorn-0.55.0.tar.gz", hash = "sha256:b65ae5f0f30cdcbc26a104b93d7d19723aa5f46fec3915a6c247d5795449331c", size = 114540, upload-time = "2026-11-28T13:03:51.048Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/b5/ed/e5edf642fd8ce51f4695d71ce6ac8a3396bf04ddc0c58fa1e88979096117/uvicorn-0.56.0.tar.gz", hash = "sha256:060a22a20146effda0dc29a84b500504a5645f357b796f2e53c075b39c3ca440", size = 116944, upload-time = "2026-12-07T13:56:52.882Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/d2/05/3f8e143f2180eb21ed5e28b3c319143960c797c68852744c4d9116480928/uvicorn-0.55.0-py3-none-any.whl", hash = "sha256:bee604c5af6e15fb0584913c632b222c09db1048c26fc05053203207c4b9e37d", size = 87457, upload-time = "2026-11-28T13:03:49.635Z" },
+    { url = "https://files.pythonhosted.org/packages/89/03/e02c59c64b5e225d7a277e10586ac3e60ddb3c9ee839ce201313520d914a/uvicorn-0.56.0-py3-none-any.whl", hash = "sha256:978b4f27e7959078085df9213cc290aa1e3eb03de47dbee9dc3522dbd861827d", size = 88595, upload-time = "2026-12-07T13:56:51.747Z" },
 ]
 
 [[package]]
