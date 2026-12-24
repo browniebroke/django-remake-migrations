@@ -40,6 +40,10 @@ repos:
     hooks:
       - id: prettier
         args: ["--tab-width", "2"]
+  - repo: https://github.com/adamchainz/django-upgrade
+    rev: "1.33.0"
+    hooks:
+      - id: django-upgrade
   - repo: https://github.com/astral-sh/ruff-pre-commit
     rev: v0.17.8
     hooks:
